@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 할일</title>
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #F5F4F0;
+  --surface: #EEECEA;
+  --surface-hover: #E5E3DF;
+  --text: #1C1B18;
+  --text-muted: #72706A;
+  --text-faint: #B0AEA8;
+  --accent: #3D6B4F;
+  --accent-bg: #EBF3EE;
+  --accent-hover: #2E5840;
+  --border: rgba(28, 27, 24, 0.10);
+  --border-strong: rgba(28, 27, 24, 0.18);
+  --done-text: #B0AEA8;
+  --done-line: #CCC9C2;
+  --star: #C8860A;
+  --danger: #C44A3A;
+  --radius: 10px;
+  --radius-sm: 7px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1A1918;
+    --surface: #242321;
+    --surface-hover: #2C2B28;
+    --text: #E8E6DF;
+    --text-muted: #908E87;
+    --text-faint: #5A5854;
+    --accent: #5E9E74;
+    --accent-bg: #1A2E22;
+    --accent-hover: #72B388;
+    --border: rgba(232, 230, 223, 0.08);
+    --border-strong: rgba(232, 230, 223, 0.15);
+    --done-text: #5A5854;
+    --done-line: #3C3A37;
+    --star: #E0A020;
+    --danger: #E06050;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg: #F5F4F0;
+  --surface: #EEECEA;
+  --surface-hover: #E5E3DF;
+  --text: #1C1B18;
+  --text-muted: #72706A;
+  --text-faint: #B0AEA8;
+  --accent: #3D6B4F;
+  --accent-bg: #EBF3EE;
+  --accent-hover: #2E5840;
+  --border: rgba(28, 27, 24, 0.10);
+  --border-strong: rgba(28, 27, 24, 0.18);
+  --done-text: #B0AEA8;
+  --done-line: #CCC9C2;
+  --star: #C8860A;
+  --danger: #C44A3A;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1A1918;
+  --surface: #242321;
+  --surface-hover: #2C2B28;
+  --text: #E8E6DF;
+  --text-muted: #908E87;
+  --text-faint: #5A5854;
+  --accent: #5E9E74;
+  --accent-bg: #1A2E22;
+  --accent-hover: #72B388;
+  --border: rgba(232, 230, 223, 0.08);
+  --border-strong: rgba(232, 230, 223, 0.15);
+  --done-text: #5A5854;
+  --done-line: #3C3A37;
+  --star: #E0A020;
+  --danger: #E06050;
+}
+
+html, body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  min-height: 100vh;
+  padding: 0 20px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.app {
+  max-width: 540px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 52px 0 36px;
+}
+
+.date-eyebrow {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.date-main {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.theme-toggle:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.progress-section { margin-bottom: 32px; }
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 9px;
+}
+
+.progress-label { font-size: 12px; letter-spacing: 0.03em; color: var(--text-muted); }
+.progress-count { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+.progress-track {
+  height: 3px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+
+.add-section { display: flex; gap: 8px; margin-bottom: 22px; }
+
+.task-input {
+  flex: 1;
+  padding: 11px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.task-input::placeholder { color: var(--text-faint); }
+.task-input:focus {
+  border-color: var(--accent);
+  background: var(--bg);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.add-btn {
+  padding: 11px 20px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.add-btn:hover { background: var(--accent-hover); }
+.add-btn:active { transform: scale(0.98); }
+
+.filters {
+  display: flex;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 14px 9px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color 0.13s, border-color 0.13s;
+}
+.filter-btn:first-child { padding-left: 2px; }
+.filter-btn:hover { color: var(--text); }
+.filter-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 4px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 8px 11px 6px;
+  border-radius: var(--radius-sm);
+  transition: background 0.12s;
+  position: relative;
+}
+.task-item:hover { background: var(--surface); }
+.task-item:hover .task-delete { opacity: 1; }
+
+.task-check {
+  width: 21px;
+  height: 21px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+  padding: 0;
+}
+.task-check:hover { border-color: var(--accent); }
+.task-item.done .task-check { background: var(--accent); border-color: var(--accent); }
+
+.check-svg { display: none; }
+.task-item.done .check-svg { display: block; }
+
+.task-text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  transition: color 0.15s;
+  word-break: break-word;
+}
+.task-item.done .task-text {
+  color: var(--done-text);
+  text-decoration: line-through;
+  text-decoration-color: var(--done-line);
+}
+
+.task-star {
+  background: none;
+  border: none;
+  padding: 3px 4px;
+  cursor: pointer;
+  color: var(--text-faint);
+  font-size: 16px;
+  line-height: 1;
+  transition: color 0.12s, transform 0.12s;
+  flex-shrink: 0;
+}
+.task-star:hover { color: var(--star); transform: scale(1.2); }
+.task-item.starred .task-star { color: var(--star); }
+
+.task-delete {
+  background: none;
+  border: none;
+  padding: 3px 4px;
+  cursor: pointer;
+  color: var(--text-faint);
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.12s, color 0.12s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.task-delete:hover { color: var(--danger); }
+
+.empty-state {
+  text-align: center;
+  padding: 60px 0 24px;
+  display: none;
+}
+.empty-state.visible { display: block; }
+
+.empty-ring {
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+}
+
+.empty-title { font-size: 14px; color: var(--text-muted); margin-bottom: 4px; }
+.empty-sub { font-size: 13px; color: var(--text-faint); }
+
+.list-footer { margin-top: 28px; display: flex; justify-content: flex-end; }
+
+.clear-btn {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--text-faint);
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: inherit;
+  transition: color 0.12s;
+}
+.clear-btn:hover { color: var(--danger); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="date-display">
+      <span class="date-eyebrow" id="dateWeekday"></span>
+      <span class="date-main" id="dateFull"></span>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="테마 전환">
+      <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="progress-section">
+    <div class="progress-meta">
+      <span class="progress-label">오늘의 진행률</span>
+      <span class="progress-count"><span id="doneCount">0</span> / <span id="totalCount">0</span> 완료</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="add-section">
+    <input type="text" class="task-input" id="taskInput" placeholder="새 할일을 입력하세요..." autocomplete="off" aria-label="새 할일 입력" />
+    <button class="add-btn" id="addBtn">추가</button>
+  </div>
+
+  <div class="filters" role="tablist" aria-label="필터">
+    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">전체</button>
+    <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">진행중</button>
+    <button class="filter-btn" data-filter="done" role="tab" aria-selected="false">완료</button>
+  </div>
+
+  <ul class="task-list" id="taskList" aria-label="할일 목록"></ul>
+
+  <div class="empty-state" id="emptyState">
+    <div class="empty-ring">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <p class="empty-title" id="emptyTitle">할일이 없습니다</p>
+    <p class="empty-sub" id="emptySub">위에서 새 할일을 추가해보세요</p>
+  </div>
+
+  <div class="list-footer">
+    <button class="clear-btn" id="clearDoneBtn">완료된 항목 모두 삭제</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'todo-v1';
+  let tasks = [];
+  let filter = 'all';
+
+  function load() {
+    try { tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { tasks = []; }
+  }
+
+  function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
+
+  function mkId() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+
+  function getFiltered() {
+    let list = filter === 'active' ? tasks.filter(t => !t.done)
+              : filter === 'done'   ? tasks.filter(t => t.done)
+              : [...tasks];
+    return list.sort((a, b) => (b.starred ? 1 : 0) - (a.starred ? 1 : 0));
+  }
+
+  function esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function renderDate() {
+    const d = new Date();
+    const days = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+    document.getElementById('dateWeekday').textContent = days[d.getDay()];
+    document.getElementById('dateFull').textContent =
+      `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+  }
+
+  function renderProgress() {
+    const done = tasks.filter(t => t.done).length;
+    const total = tasks.length;
+    document.getElementById('doneCount').textContent = done;
+    document.getElementById('totalCount').textContent = total;
+    document.getElementById('progressFill').style.width = total === 0 ? '0%' : (done / total * 100) + '%';
+  }
+
+  function renderTasks() {
+    const list = document.getElementById('taskList');
+    const empty = document.getElementById('emptyState');
+    const filtered = getFiltered();
+    list.innerHTML = '';
+
+    if (filtered.length === 0) {
+      empty.classList.add('visible');
+      const msgs = {
+        all:    ['할일이 없습니다', '위에서 새 할일을 추가해보세요'],
+        active: ['진행중인 할일이 없습니다', '모든 할일을 완료했습니다!'],
+        done:   ['완료된 할일이 없습니다', '할일을 완료하면 여기에 나타납니다'],
+      };
+      document.getElementById('emptyTitle').textContent = msgs[filter][0];
+      document.getElementById('emptySub').textContent = msgs[filter][1];
+    } else {
+      empty.classList.remove('visible');
+    }
+
+    filtered.forEach(task => {
+      const li = document.createElement('li');
+      li.className = ['task-item', task.done && 'done', task.starred && 'starred'].filter(Boolean).join(' ');
+      li.dataset.id = task.id;
+      li.innerHTML = `
+        <button class="task-check" aria-label="${task.done ? '완료 취소' : '완료로 표시'}">
+          <svg class="check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none">
+            <path d="M1 3.5L3.8 6.5L9 1" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="task-text">${esc(task.text)}</span>
+        <button class="task-star" aria-label="${task.starred ? '중요 해제' : '중요로 표시'}">${task.starred ? '★' : '☆'}</button>
+        <button class="task-delete" aria-label="삭제">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>`;
+      list.appendChild(li);
+    });
+
+    renderProgress();
+  }
+
+  function addTask(text) {
+    text = text.trim();
+    if (!text) return;
+    tasks.unshift({ id: mkId(), text, done: false, starred: false });
+    save(); renderTasks();
+  }
+
+  function toggleDone(id) {
+    const t = tasks.find(t => t.id === id);
+    if (t) { t.done = !t.done; save(); renderTasks(); }
+  }
+
+  function toggleStar(id) {
+    const t = tasks.find(t => t.id === id);
+    if (t) { t.starred = !t.starred; save(); renderTasks(); }
+  }
+
+  function deleteTask(id) {
+    tasks = tasks.filter(t => t.id !== id);
+    save(); renderTasks();
+  }
+
+  document.getElementById('taskList').addEventListener('click', e => {
+    const item = e.target.closest('.task-item');
+    if (!item) return;
+    const id = item.dataset.id;
+    if (e.target.closest('.task-check')) toggleDone(id);
+    else if (e.target.closest('.task-star')) toggleStar(id);
+    else if (e.target.closest('.task-delete')) deleteTask(id);
+  });
+
+  document.getElementById('addBtn').addEventListener('click', () => {
+    const inp = document.getElementById('taskInput');
+    addTask(inp.value); inp.value = ''; inp.focus();
+  });
+
+  document.getElementById('taskInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { addTask(e.target.value); e.target.value = ''; }
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      filter = btn.dataset.filter;
+      renderTasks();
+    });
+  });
+
+  document.getElementById('clearDoneBtn').addEventListener('click', () => {
+    tasks = tasks.filter(t => !t.done);
+    save(); renderTasks();
+  });
+
+  let theme = localStorage.getItem('todo-theme') || 'auto';
+  const MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>';
+  const SUN  = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+
+  function applyTheme(t) {
+    const root = document.documentElement;
+    if (t === 'auto') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', t);
+    const dark = t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.getElementById('themeIcon').innerHTML = dark ? MOON : SUN;
+    localStorage.setItem('todo-theme', t);
+    theme = t;
+  }
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    applyTheme(isDark ? 'light' : 'dark');
+  });
+
+  applyTheme(theme);
+  load();
+  renderDate();
+  renderTasks();
+})();
+</script>
+</body>
+</html>

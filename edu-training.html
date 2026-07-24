@@ -1,0 +1,1004 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<title>풀스택 웹 개발 실습 교육</title>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #F4F6FF;
+  --surface:    #FFFFFF;
+  --surface-2:  #ECF0FC;
+  --text:       #0F1629;
+  --text-2:     #3D4870;
+  --text-3:     #818AAE;
+  --accent:     #2952E3;
+  --accent-h:   #1E40C4;
+  --accent-bg:  #E8EFFE;
+  --warm:       #E8890A;
+  --warm-bg:    #FEF4E2;
+  --purple:     #7B5CF6;
+  --purple-bg:  #F0EEFF;
+  --green:      #1A9D72;
+  --green-bg:   #E3F7F0;
+  --border:     rgba(15,22,41,.08);
+  --border-2:   rgba(15,22,41,.15);
+  --sh:         0 1px 4px rgba(15,22,41,.07), 0 6px 20px rgba(15,22,41,.06);
+  --sh-lg:      0 8px 36px rgba(15,22,41,.11);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #090D1C;
+    --surface:   #111526;
+    --surface-2: #181D32;
+    --text:      #E4E9FF;
+    --text-2:    #7C88B8;
+    --text-3:    #46506E;
+    --accent:    #4D6EFF;
+    --accent-h:  #6080FF;
+    --accent-bg: #131B40;
+    --warm:      #F0A020;
+    --warm-bg:   #201500;
+    --purple:    #9F7AFF;
+    --purple-bg: #1A1040;
+    --green:     #2ABD8A;
+    --green-bg:  #0A2018;
+    --border:    rgba(228,233,255,.07);
+    --border-2:  rgba(228,233,255,.13);
+    --sh:        0 1px 4px rgba(0,0,8,.35), 0 6px 20px rgba(0,0,8,.30);
+    --sh-lg:     0 8px 36px rgba(0,0,8,.45);
+  }
+}
+
+:root[data-theme="light"] {
+  --bg:#F4F6FF; --surface:#FFFFFF; --surface-2:#ECF0FC;
+  --text:#0F1629; --text-2:#3D4870; --text-3:#818AAE;
+  --accent:#2952E3; --accent-h:#1E40C4; --accent-bg:#E8EFFE;
+  --warm:#E8890A; --warm-bg:#FEF4E2;
+  --purple:#7B5CF6; --purple-bg:#F0EEFF;
+  --green:#1A9D72; --green-bg:#E3F7F0;
+  --border:rgba(15,22,41,.08); --border-2:rgba(15,22,41,.15);
+  --sh:0 1px 4px rgba(15,22,41,.07),0 6px 20px rgba(15,22,41,.06);
+  --sh-lg:0 8px 36px rgba(15,22,41,.11);
+}
+
+:root[data-theme="dark"] {
+  --bg:#090D1C; --surface:#111526; --surface-2:#181D32;
+  --text:#E4E9FF; --text-2:#7C88B8; --text-3:#46506E;
+  --accent:#4D6EFF; --accent-h:#6080FF; --accent-bg:#131B40;
+  --warm:#F0A020; --warm-bg:#201500;
+  --purple:#9F7AFF; --purple-bg:#1A1040;
+  --green:#2ABD8A; --green-bg:#0A2018;
+  --border:rgba(228,233,255,.07); --border-2:rgba(228,233,255,.13);
+  --sh:0 1px 4px rgba(0,0,8,.35),0 6px 20px rgba(0,0,8,.30);
+  --sh-lg:0 8px 36px rgba(0,0,8,.45);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo',
+               'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; }
+
+/* ─── NAV ─── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1120px; margin: 0 auto; padding: 0 24px;
+  height: 60px; display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent);
+}
+.nav-logo span { color: var(--text); font-weight: 400; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 14px; color: var(--text-2); transition: color .15s; }
+.nav-links a:hover { color: var(--text); }
+.nav-right { display: flex; gap: 10px; align-items: center; }
+.theme-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface-2);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--text-3); transition: background .15s, color .15s;
+}
+.theme-btn:hover { background: var(--accent-bg); color: var(--accent); }
+.nav-cta {
+  padding: 8px 18px; background: var(--accent); color: white;
+  font-size: 13.5px; font-weight: 600; font-family: inherit;
+  border: none; border-radius: 8px; cursor: pointer; transition: background .15s;
+}
+.nav-cta:hover { background: var(--accent-h); }
+
+/* ─── HERO ─── */
+.hero {
+  max-width: 1120px; margin: 0 auto;
+  padding: 80px 24px 72px;
+  display: grid; grid-template-columns: 1fr 400px; gap: 72px; align-items: center;
+  position: relative;
+}
+.hero::after {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 55%; height: 100%;
+  background: radial-gradient(ellipse at 70% 40%, rgba(41,82,227,.06) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .10em; text-transform: uppercase;
+  color: var(--warm); background: var(--warm-bg);
+  padding: 4px 12px; border-radius: 20px; margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: clamp(36px, 4.2vw, 52px);
+  font-weight: 900; letter-spacing: -.035em; line-height: 1.07;
+  color: var(--text); margin-bottom: 20px; text-wrap: balance;
+}
+.hero-title em { font-style: normal; color: var(--accent); }
+
+.hero-desc {
+  font-size: 17px; color: var(--text-2); line-height: 1.75;
+  margin-bottom: 30px; max-width: 460px;
+}
+
+.hero-meta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+.meta-item {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13.5px; color: var(--text-2);
+}
+.meta-item svg { color: var(--accent); flex-shrink: 0; }
+
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-p {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 13px 24px; background: var(--accent); color: white;
+  font-size: 15px; font-weight: 600; font-family: inherit;
+  border: none; border-radius: 10px; cursor: pointer; transition: background .15s;
+}
+.btn-p:hover { background: var(--accent-h); }
+.btn-s {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 13px 22px; background: transparent; color: var(--text-2);
+  font-size: 15px; font-weight: 500; font-family: inherit;
+  border: 1.5px solid var(--border-2); border-radius: 10px; cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.btn-s:hover { background: var(--surface-2); color: var(--text); }
+
+/* Hero Card */
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px; padding: 26px;
+  box-shadow: var(--sh-lg); position: relative; z-index: 1;
+}
+.hc-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px;
+}
+.hc-head-label {
+  font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--text-3);
+}
+.hc-badge {
+  font-size: 11.5px; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+  color: var(--green); background: var(--green-bg);
+}
+
+.hc-modules { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.hc-mod {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 13px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.hc-icon {
+  width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; letter-spacing: 0;
+}
+.hc-info { flex: 1; min-width: 0; }
+.hc-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.hc-sub  { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+.hc-status { flex-shrink: 0; }
+.st-done {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--green); display: flex; align-items: center; justify-content: center;
+}
+.st-active {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent); display: flex; align-items: center; justify-content: center;
+}
+.st-lock {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--border-2); color: var(--text-3);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.hc-progress {
+  background: var(--surface-2); border-radius: 10px; padding: 13px 14px;
+  margin-bottom: 14px;
+}
+.hc-progress-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 12px; color: var(--text-3); margin-bottom: 7px;
+}
+.hc-progress-row strong { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.prog-track { height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.prog-fill  { height: 100%; width: 25%; background: var(--accent); border-radius: 4px; }
+
+.hc-foot {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--text-3);
+}
+.avatars { display: flex; }
+.avatar {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--surface); margin-left: -6px; font-size: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700;
+}
+.avatars .avatar:first-child { margin-left: 0; }
+
+/* ─── STATS (always dark) ─── */
+.stats {
+  background: #0A0E1E; padding: 60px 24px;
+}
+.stats-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4,1fr);
+}
+.stat {
+  padding: 0 40px;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.stat:first-child { padding-left: 0; }
+.stat:last-child  { border-right: none; }
+.stat-num {
+  font-size: 44px; font-weight: 900; letter-spacing: -.04em;
+  line-height: 1; color: white; margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-num sup {
+  font-size: 22px; font-weight: 700; opacity: .55; vertical-align: super;
+}
+.stat-label { font-size: 14px; color: rgba(255,255,255,.4); letter-spacing: .02em; }
+
+/* ─── SECTION COMMON ─── */
+.sec { padding: 100px 24px; }
+.sec-alt { background: var(--surface-2); }
+.sec-inner { max-width: 1120px; margin: 0 auto; }
+.sec-head { margin-bottom: 48px; }
+.sec-eye {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .10em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 10px;
+}
+.sec-title {
+  font-size: clamp(26px, 3vw, 36px); font-weight: 900;
+  letter-spacing: -.03em; color: var(--text); text-wrap: balance; margin-bottom: 12px;
+}
+.sec-desc { font-size: 16px; color: var(--text-2); max-width: 520px; }
+
+/* ─── CURRICULUM ─── */
+.tab-bar {
+  display: flex; gap: 0;
+  border-bottom: 1px solid var(--border); margin-bottom: 32px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  background: none; border: none; border-bottom: 2px solid transparent;
+  padding: 10px 22px 12px; font-size: 14px; font-weight: 500; font-family: inherit;
+  color: var(--text-3); cursor: pointer; white-space: nowrap; margin-bottom: -1px;
+  transition: color .13s, border-color .13s;
+  display: flex; align-items: center; gap: 8px;
+}
+.tab-btn:hover { color: var(--text-2); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
+.tab-chip {
+  font-size: 11px; font-weight: 700;
+  padding: 1px 8px; border-radius: 20px;
+  background: var(--accent-bg); color: var(--accent);
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.modules { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+.mod-card {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 22px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.mod-card:hover { border-color: var(--border-2); box-shadow: var(--sh); }
+
+.mod-week {
+  font-size: 10.5px; font-weight: 800; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--text-3); padding-top: 3px; min-width: 44px;
+}
+.mod-body { flex: 1; }
+.mod-name {
+  font-size: 15px; font-weight: 800; color: var(--text);
+  letter-spacing: -.01em; margin-bottom: 5px;
+}
+.mod-desc { font-size: 13px; color: var(--text-2); line-height: 1.55; margin-bottom: 12px; }
+.mod-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.mod-tag {
+  font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px;
+}
+.tag-blue  { background: var(--accent-bg); color: var(--accent); }
+.tag-amber { background: var(--warm-bg);   color: var(--warm);   }
+.tag-purp  { background: var(--purple-bg); color: var(--purple); }
+.mod-dur { font-size: 12px; color: var(--text-3); padding-top: 3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ─── OUTCOMES ─── */
+.outcomes { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 48px; }
+.oc-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px 22px;
+}
+.oc-icon {
+  width: 42px; height: 42px; border-radius: 10px; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.oc-title { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.oc-desc  { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+
+/* ─── INSTRUCTOR ─── */
+.instr-grid {
+  display: grid; grid-template-columns: 300px 1fr; gap: 64px; align-items: start;
+}
+.instr-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px; text-align: center;
+}
+.instr-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, #7B5CF6 100%);
+  margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; color: white;
+}
+.instr-name { font-size: 19px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.instr-role { font-size: 13px; color: var(--text-3); margin-bottom: 16px; }
+.instr-badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 20px; }
+.instr-badge {
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+  background: var(--accent-bg); color: var(--accent);
+}
+.instr-stats { display: flex; justify-content: space-around; padding-top: 16px; border-top: 1px solid var(--border); }
+.is-num { font-size: 22px; font-weight: 900; letter-spacing: -.03em; color: var(--text); }
+.is-label { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+.instr-bio-title {
+  font-size: 24px; font-weight: 900; letter-spacing: -.025em; color: var(--text);
+  margin-bottom: 14px; text-wrap: balance;
+}
+.instr-bio {
+  font-size: 15px; color: var(--text-2); line-height: 1.8; margin-bottom: 28px;
+}
+.career { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.career-item { display: flex; gap: 14px; align-items: flex-start; }
+.career-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  flex-shrink: 0; margin-top: 7px;
+}
+.career-text { font-size: 14px; color: var(--text-2); line-height: 1.5; }
+.career-text strong { color: var(--text); }
+
+/* ─── CTA (always dark) ─── */
+.cta { background: #0A0E1E; padding: 100px 24px; text-align: center; }
+.cta-inner { max-width: 600px; margin: 0 auto; }
+.cta-eye {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .10em; text-transform: uppercase;
+  color: #7B9EFF; margin-bottom: 16px;
+}
+.cta-title {
+  font-size: clamp(30px, 4vw, 46px); font-weight: 900;
+  letter-spacing: -.03em; line-height: 1.08;
+  color: white; text-wrap: balance; margin-bottom: 16px;
+}
+.cta-desc { font-size: 16px; color: rgba(255,255,255,.45); margin-bottom: 40px; }
+.cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.cta-p {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 30px; background: white; color: #0F1629;
+  font-size: 15px; font-weight: 800; font-family: inherit;
+  border: none; border-radius: 10px; cursor: pointer; transition: opacity .15s;
+}
+.cta-p:hover { opacity: .9; }
+.cta-s {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 26px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.75);
+  font-size: 15px; font-weight: 500; font-family: inherit;
+  border: 1px solid rgba(255,255,255,.13); border-radius: 10px; cursor: pointer;
+  transition: background .15s;
+}
+.cta-s:hover { background: rgba(255,255,255,.12); }
+.cta-note { margin-top: 24px; font-size: 13px; color: rgba(255,255,255,.25); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--surface); border-top: 1px solid var(--border); padding: 28px 24px;
+}
+.footer-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-logo { font-size: 14px; font-weight: 800; color: var(--accent); letter-spacing: -.01em; }
+.footer-logo span { color: var(--text-2); font-weight: 400; }
+.footer-copy { font-size: 13px; color: var(--text-3); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 44px; }
+  .hero-card { max-width: 460px; }
+  .stats-inner { grid-template-columns: repeat(2,1fr); gap: 40px 0; }
+  .stat { padding: 0 0 0 32px; border-right: none; border-left: 1px solid rgba(255,255,255,.08); }
+  .stat:nth-child(odd) { padding-left: 0; border-left: none; }
+  .modules { grid-template-columns: 1fr; }
+  .outcomes { grid-template-columns: repeat(2,1fr); }
+  .instr-grid { grid-template-columns: 1fr; gap: 36px; }
+  .instr-card { max-width: 340px; }
+}
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .hero { padding: 52px 20px 48px; }
+  .sec { padding: 72px 20px; }
+  .outcomes { grid-template-columns: 1fr; }
+  .stats { padding: 44px 20px; }
+  .cta { padding: 72px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">DEV<span>CAMP</span></a>
+    <ul class="nav-links">
+      <li><a href="#curriculum">커리큘럼</a></li>
+      <li><a href="#outcomes">학습 성과</a></li>
+      <li><a href="#instructor">강사 소개</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn" aria-label="테마 전환">
+        <svg id="themeIco" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+      <a class="nav-cta" href="#cta">수강 신청</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      실습 중심 · 12주 부트캠프
+    </div>
+    <h1 class="hero-title">
+      실전으로 배우는<br><em>풀스택 웹 개발</em>
+    </h1>
+    <p class="hero-desc">
+      이론이 아닌 코드로. 매 수업마다 실제 프로젝트를 구현하고, 현업 개발자와 라이브 코드 리뷰를 통해 성장하는 12주 집중 과정입니다.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        2025년 9월 2일 개강
+      </span>
+      <span class="meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        입문자 ~ 초급자
+      </span>
+      <span class="meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        온·오프라인 병행
+      </span>
+    </div>
+    <div class="hero-btns">
+      <a class="btn-p" href="#cta">
+        수강 신청하기
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="btn-s" href="#curriculum">커리큘럼 보기</a>
+    </div>
+  </div>
+
+  <!-- Hero preview card -->
+  <div class="hero-card">
+    <div class="hc-head">
+      <span class="hc-head-label">커리큘럼 미리보기</span>
+      <span class="hc-badge">진행 중</span>
+    </div>
+    <ul class="hc-modules">
+      <li class="hc-mod">
+        <div class="hc-icon" style="background:var(--accent-bg);color:var(--accent);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="hc-info">
+          <div class="hc-name">HTML &amp; CSS 실습</div>
+          <div class="hc-sub">WEEK 01 · 6시간 실습</div>
+        </div>
+        <div class="hc-status">
+          <div class="st-done">
+            <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </li>
+      <li class="hc-mod">
+        <div class="hc-icon" style="background:var(--warm-bg);color:var(--warm);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="hc-info">
+          <div class="hc-name">JavaScript 핵심</div>
+          <div class="hc-sub">WEEK 02 · 8시간 실습</div>
+        </div>
+        <div class="hc-status">
+          <div class="st-active">
+            <svg width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="white"/></svg>
+          </div>
+        </div>
+      </li>
+      <li class="hc-mod">
+        <div class="hc-icon" style="background:var(--purple-bg);color:var(--purple);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="hc-info">
+          <div class="hc-name">React 기초</div>
+          <div class="hc-sub">WEEK 05 · 10시간 실습</div>
+        </div>
+        <div class="hc-status">
+          <div class="st-lock">
+            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <div class="hc-progress">
+      <div class="hc-progress-row">
+        <span>전체 진행률</span>
+        <strong>3 / 12주 완료</strong>
+      </div>
+      <div class="prog-track"><div class="prog-fill"></div></div>
+    </div>
+    <div class="hc-foot">
+      <div class="avatars">
+        <div class="avatar" style="background:#2952E3;">이</div>
+        <div class="avatar" style="background:#7B5CF6;">박</div>
+        <div class="avatar" style="background:#E8890A;">최</div>
+      </div>
+      <span>현재 <strong>183명</strong>이 함께 수강 중</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num"><span class="cnt" data-target="12">0</span><sup>주</sup></div>
+      <div class="stat-label">집중 과정</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span class="cnt" data-target="48">0</span><sup>h</sup></div>
+      <div class="stat-label">순수 실습 시간</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span class="cnt" data-target="30">0</span><sup>개</sup></div>
+      <div class="stat-label">커리큘럼 모듈</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span class="cnt" data-target="92">0</span><sup>%</sup></div>
+      <div class="stat-label">수료 후 취업률</div>
+    </div>
+  </div>
+</div>
+
+<!-- CURRICULUM -->
+<section class="sec" id="curriculum">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-eye">커리큘럼</div>
+      <h2 class="sec-title">12주 실습 로드맵</h2>
+      <p class="sec-desc">기초 문법부터 실제 서비스 배포까지, 단계별로 쌓아가는 풀스택 역량.</p>
+    </div>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="t-basic" role="tab" aria-selected="true">기초 과정 <span class="tab-chip">4주</span></button>
+      <button class="tab-btn" data-tab="t-adv" role="tab" aria-selected="false">심화 과정 <span class="tab-chip">4주</span></button>
+      <button class="tab-btn" data-tab="t-proj" role="tab" aria-selected="false">프로젝트 <span class="tab-chip">4주</span></button>
+    </div>
+
+    <!-- 기초 -->
+    <div class="tab-panel active" id="t-basic">
+      <div class="modules">
+        <div class="mod-card">
+          <div class="mod-week">W 01</div>
+          <div class="mod-body">
+            <div class="mod-name">HTML &amp; CSS 실습 기초</div>
+            <div class="mod-desc">의미론적 마크업, Flexbox &amp; Grid 레이아웃, 반응형 웹 디자인 원리를 실제 페이지를 만들며 학습합니다.</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-blue">HTML5</span>
+              <span class="mod-tag tag-blue">CSS3</span>
+              <span class="mod-tag tag-amber">실습</span>
+            </div>
+          </div>
+          <div class="mod-dur">6h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-week">W 02</div>
+          <div class="mod-body">
+            <div class="mod-name">JavaScript 핵심 문법</div>
+            <div class="mod-desc">변수, 함수, 배열, 객체부터 ES6+ 문법(화살표 함수, 구조 분해, 스프레드)까지 실습 중심으로 다집니다.</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-amber">ES6+</span>
+              <span class="mod-tag tag-amber">실습</span>
+            </div>
+          </div>
+          <div class="mod-dur">8h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-week">W 03</div>
+          <div class="mod-body">
+            <div class="mod-name">DOM &amp; 비동기 프로그래밍</div>
+            <div class="mod-desc">DOM 조작, 이벤트 핸들링, Promise와 async/await를 활용한 API 통신 패턴을 익힙니다.</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-amber">DOM</span>
+              <span class="mod-tag tag-amber">Async/Await</span>
+              <span class="mod-tag tag-blue">Fetch API</span>
+            </div>
+          </div>
+          <div class="mod-dur">8h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-week">W 04</div>
+          <div class="mod-body">
+            <div class="mod-name">Git &amp; 개발 환경 세팅</div>
+            <div class="mod-desc">Git 브랜치 전략, GitHub Pull Request 기반 협업, VS Code 설정 및 디버깅 워크플로우를 익힙니다.</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-blue">Git</span>
+              <span class="mod-tag tag-blue">GitHub</span>
+              <span class="mod-tag tag-amber">코드 리뷰</span>
+            </div>
+          </div>
+          <div class="mod-dur">4h</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 심화 -->
+    <div class="tab-panel" id="t-adv">
+      <div class="modules">
+        <div class="mod-card">
+          <div class="mod-week">W 05</div>
+          <div class="mod-body">
+            <div class="mod-name">React 기초 &amp; 컴포넌트</div>
+            <div class="mod-desc">JSX 문법, 함수형 컴포넌트, Props &amp; State 개념을 Todo 앱 실습을 통해 체득합니다.</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-purp">React</span>
+              <span class="mod-tag tag-purp">JSX</span>
+              <span class="mod-tag tag-amber">실습</span>
+            </div>
+          </div>
+          <div class="mod-dur">10h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-week">W 06</div>
+          <div class="mod-body">
+            <div class="mod-name">React Hooks &amp; 상태 관리</div>
+            <div class="mod-desc">useState, useEffect, useContext를 깊이 다루고, Zustand를 활용한 전역 상태 관리를 실습합니다.</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-purp">Hooks</span>
+              <span class="mod-tag tag-purp">Zustand</span>
+            </div>
+          </div>
+          <div class="mod-dur">10h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-week">W 07</div>
+          <div class="mod-body">
+            <div class="mod-name">Node.js &amp; REST API 개발</div>
+            <div class="mod-desc">Express로 RESTful API를 설계하고, 미들웨어·라우팅·에러 처리 패턴을 직접 구현합니다.</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-blue">Node.js</span>
+              <span class="mod-tag tag-blue">Express</span>
+              <span class="mod-tag tag-amber">REST API</span>
+            </div>
+          </div>
+          <div class="mod-dur">10h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-week">W 08</div>
+          <div class="mod-body">
+            <div class="mod-name">데이터베이스 &amp; 인증</div>
+            <div class="mod-desc">PostgreSQL 스키마 설계, Prisma ORM 연동, JWT 기반 사용자 인증 시스템을 구현합니다.</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-blue">PostgreSQL</span>
+              <span class="mod-tag tag-blue">Prisma</span>
+              <span class="mod-tag tag-amber">JWT</span>
+            </div>
+          </div>
+          <div class="mod-dur">10h</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 프로젝트 -->
+    <div class="tab-panel" id="t-proj">
+      <div class="modules">
+        <div class="mod-card">
+          <div class="mod-week">W 09–10</div>
+          <div class="mod-body">
+            <div class="mod-name">팀 프로젝트 개발</div>
+            <div class="mod-desc">3인 팀으로 실제 서비스를 기획·설계·개발합니다. 매일 스탠드업, 주 2회 강사 멘토링으로 진행합니다.</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-purp">팀 프로젝트</span>
+              <span class="mod-tag tag-amber">멘토링</span>
+              <span class="mod-tag tag-blue">Figma</span>
+            </div>
+          </div>
+          <div class="mod-dur">20h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-week">W 11</div>
+          <div class="mod-body">
+            <div class="mod-name">배포 &amp; 운영</div>
+            <div class="mod-desc">Vercel·Railway로 프론트·백엔드를 배포하고, GitHub Actions CI/CD 파이프라인을 구성합니다.</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-blue">Vercel</span>
+              <span class="mod-tag tag-blue">CI/CD</span>
+              <span class="mod-tag tag-amber">실습</span>
+            </div>
+          </div>
+          <div class="mod-dur">6h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-week">W 12</div>
+          <div class="mod-body">
+            <div class="mod-name">포트폴리오 &amp; 최종 발표</div>
+            <div class="mod-desc">GitHub 포트폴리오 정리, 이력서 작성, 최종 프로젝트 발표 및 동료·강사 피드백 세션을 진행합니다.</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-purp">포트폴리오</span>
+              <span class="mod-tag tag-amber">발표</span>
+            </div>
+          </div>
+          <div class="mod-dur">6h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-week">보너스</div>
+          <div class="mod-body">
+            <div class="mod-name">취업 준비 특강</div>
+            <div class="mod-desc">기술 면접 실전 모의, 코딩 테스트 전략, 현직 개발자 네트워킹 세션 (무료 참여 가능).</div>
+            <div class="mod-tags">
+              <span class="mod-tag tag-amber">면접 준비</span>
+              <span class="mod-tag tag-purp">네트워킹</span>
+            </div>
+          </div>
+          <div class="mod-dur">무료</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="sec sec-alt" id="outcomes">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-eye">학습 성과</div>
+      <h2 class="sec-title">수료 후 갖추게 되는 것들</h2>
+      <p class="sec-desc">이론 지식이 아닌, 실제 코드로 증명할 수 있는 역량을 키웁니다.</p>
+    </div>
+    <div class="outcomes">
+      <div class="oc-card">
+        <div class="oc-icon" style="background:var(--accent-bg);color:var(--accent);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="oc-title">풀스택 개발 능력</div>
+        <div class="oc-desc">React 프론트엔드부터 Node.js 백엔드, DB 설계까지 혼자서 서비스를 만들 수 있는 역량.</div>
+      </div>
+      <div class="oc-card">
+        <div class="oc-icon" style="background:var(--warm-bg);color:var(--warm);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+        </div>
+        <div class="oc-title">Git &amp; 팀 협업</div>
+        <div class="oc-desc">브랜치 전략, Pull Request, 코드 리뷰. 실무와 동일한 협업 방식을 12주 내내 직접 경험합니다.</div>
+      </div>
+      <div class="oc-card">
+        <div class="oc-icon" style="background:var(--purple-bg);color:var(--purple);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div class="oc-title">REST API 설계</div>
+        <div class="oc-desc">데이터 모델링, 엔드포인트 설계, 인증 플로우까지 API 개발의 전 과정을 직접 구현합니다.</div>
+      </div>
+      <div class="oc-card">
+        <div class="oc-icon" style="background:var(--green-bg);color:var(--green);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="oc-title">디버깅 &amp; 문제 해결</div>
+        <div class="oc-desc">에러를 추적하고, 근본 원인을 파악하며, 스스로 해결책을 찾는 개발자 사고를 훈련합니다.</div>
+      </div>
+      <div class="oc-card">
+        <div class="oc-icon" style="background:var(--accent-bg);color:var(--accent);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="oc-title">배포 포트폴리오</div>
+        <div class="oc-desc">실제로 배포된 URL을 가진 프로젝트 3개 이상. 면접에서 바로 꺼낼 수 있는 살아있는 포트폴리오.</div>
+      </div>
+      <div class="oc-card">
+        <div class="oc-icon" style="background:var(--warm-bg);color:var(--warm);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.79a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.03z"/></svg>
+        </div>
+        <div class="oc-title">취업 준비 완료</div>
+        <div class="oc-desc">기술 면접 모의, 이력서 리뷰, 현직 개발자 네트워킹까지. 수료 후 바로 지원할 수 있는 상태로 마무리.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section class="sec" id="instructor">
+  <div class="sec-inner">
+    <div class="instr-grid">
+      <div class="instr-card">
+        <div class="instr-avatar">👨‍💻</div>
+        <div class="instr-name">김준혁</div>
+        <div class="instr-role">시니어 풀스택 개발자 · 교육 담당</div>
+        <div class="instr-badges">
+          <span class="instr-badge">React</span>
+          <span class="instr-badge">Node.js</span>
+          <span class="instr-badge">PostgreSQL</span>
+          <span class="instr-badge">DevOps</span>
+        </div>
+        <div class="instr-stats">
+          <div>
+            <div class="is-num">8년</div>
+            <div class="is-label">개발 경력</div>
+          </div>
+          <div>
+            <div class="is-num">450+</div>
+            <div class="is-label">수료생</div>
+          </div>
+          <div>
+            <div class="is-num">4.9</div>
+            <div class="is-label">강의 평점</div>
+          </div>
+        </div>
+      </div>
+      <div class="instr-bio-section">
+        <h3 class="instr-bio-title">코드를 가르치는 게 아니라<br>생각하는 방식을 가르칩니다</h3>
+        <p class="instr-bio">
+          네이버, 스타트업 CTO를 거치며 쌓은 8년간의 실무 경험을 그대로 강의에 녹여냅니다. "왜 이렇게 짜야 하는가"를 이해한 코드가 기억에 남고 응용이 됩니다. 매 수업마다 실무에서 마주쳤던 진짜 문제를 함께 풀어나갑니다.
+        </p>
+        <ul class="career">
+          <li class="career-item">
+            <div class="career-dot"></div>
+            <div class="career-text"><strong>네이버 · 시니어 프론트엔드 엔지니어</strong> — 대규모 트래픽 서비스 개발 및 성능 최적화 담당 (2018–2022)</div>
+          </li>
+          <li class="career-item">
+            <div class="career-dot"></div>
+            <div class="career-text"><strong>핀테크 스타트업 · CTO</strong> — 풀스택 아키텍처 설계, 팀 빌딩 및 기술 리드 (2022–2024)</div>
+          </li>
+          <li class="career-item">
+            <div class="career-dot"></div>
+            <div class="career-text"><strong>5개 부트캠프 운영, 수료생 450명+</strong> — 수료생 92%가 6개월 내 개발직 취업</div>
+          </li>
+          <li class="career-item">
+            <div class="career-dot"></div>
+            <div class="career-text"><strong>오픈소스 컨트리뷰터</strong> — React, Next.js 커뮤니티 기여, GitHub 스타 2.3k+</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="cta-inner">
+    <div class="cta-eye">지금 신청하기</div>
+    <h2 class="cta-title">12주 후, 당신은<br>개발자입니다</h2>
+    <p class="cta-desc">9월 2일 첫 강의. 선착순 20명 마감. 얼리버드 할인 중.</p>
+    <div class="cta-btns">
+      <a class="cta-p" href="#">
+        수강 신청하기
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="cta-s" href="#">커리큘럼 PDF 받기</a>
+    </div>
+    <p class="cta-note">입금 후 7일 이내 전액 환불 보장 · 분할 납부 가능</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">DEV<span>CAMP</span></div>
+    <div class="footer-copy">© 2025 DevCamp. 문의: hello@devcamp.kr</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* ── Theme ── */
+  let theme = localStorage.getItem('edu-theme') || 'auto';
+  const MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>';
+  const SUN  = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+
+  function applyTheme(t) {
+    const r = document.documentElement;
+    if (t === 'auto') r.removeAttribute('data-theme');
+    else r.setAttribute('data-theme', t);
+    const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.getElementById('themeIco').innerHTML = dark ? MOON : SUN;
+    localStorage.setItem('edu-theme', t);
+    theme = t;
+  }
+
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const isDark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    applyTheme(isDark ? 'light' : 'dark');
+  });
+  applyTheme(theme);
+
+  /* ── Tabs ── */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ── Counter animation (IntersectionObserver) ── */
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animateCount(el) {
+    const target = +el.dataset.target;
+    const dur = 1300;
+    const start = performance.now();
+    (function tick(now) {
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = Math.round(easeOut(p) * target);
+      if (p < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  const counters = document.querySelectorAll('.cnt');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { animateCount(e.target); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => obs.observe(c));
+})();
+</script>
+
+</body>
+</html>
